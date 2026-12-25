@@ -6,13 +6,13 @@ public class RescueAnimal{
 	private boolean isVaccinated;
 	private boolean isAdopted = false;
 	
-	public RescueAnimal(String animalId,String name,int age,String healthStatus,boolean isVaccinated,boolean isAdopted){
+	public RescueAnimal(String animalId,String name,int age,String healthStatus,boolean isVaccinated){
 		this.animalId = animalId;
 		this.name=name;
 		this.age=age;
 		this.healthStatus=healthStatus;
 		this.isVaccinated=isVaccinated;
-		this.isAdopted=isAdopted;
+		this.isAdopted=false;
 	}
 	public String getAnimalId(){
 		return animalId;
@@ -31,6 +31,9 @@ public class RescueAnimal{
 	}
 	public void setVaccinated(boolean isVaccinated){
 		this.isVaccinated=isVaccinated;
+	}
+	public boolean isAdopted(){
+		return isAdopted;
 	}
 	public void setAdopted(boolean isAdopted){
 		this.isAdopted=isAdopted;
