@@ -1,8 +1,8 @@
 public class Dog extends RescueAnimal{
-	String size;//(: "Small","Medium","Large");
+	String size;
 	
-	public Dog(String animalId,String name,int age,String healthStatus,boolean isVaccinated,boolean isAdopted){
-		super(animalId,name,age,healthStatus,isVaccinated,isAdopted);
+	public Dog(String animalId,String name,int age,String healthStatus,boolean isVaccinated,String size){
+		super(animalId,name,age,healthStatus,isVaccinated);
 		this.size=size;
 	}
 	@Override
