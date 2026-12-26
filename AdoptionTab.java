@@ -7,6 +7,7 @@ import javafx.scene.control.*;
 import javafx.stage.Stage;
 import javafx.geometry.*;
 import javafx.scene.layout.HBox;
+import javafx.scene.paint.Color;
 import java.util.ArrayList;
  
 public class AdoptionTab extends VBox {
@@ -42,11 +43,18 @@ public class AdoptionTab extends VBox {
         checkBtn.setOnAction(e -> {
             RescueAnimal selected = animalListView.getSelectionModel().getSelectedItem();
             if (selected == null) {
+                statusLabel.setTextFill(Color.RED);
                 statusLabel.setText("Error: Please select a pet from the list first!");
                 return;
             }
             String env = envBox.getValue();
             String advice = selected.checkSuitability(env);
+
+            if (advice.contains("Warning") || advice.contains("Reminder")) {
+                statusLabel.setTextFill(Color.RED);
+            } else {
+                statusLabel.setTextFill(Color.GREEN);
+            }
             statusLabel.setText("Suitability Check: " + advice);
         });
 
@@ -56,18 +64,22 @@ public class AdoptionTab extends VBox {
             String env = envBox.getValue();
 
             if (selected == null) {
+                statusLabel.setTextFill(Color.RED);
                 statusLabel.setText("Error: Please select a pet first!");
                 return;
             }
             if (adopterName.isEmpty()) {
+                statusLabel.setTextFill(Color.RED);
                 statusLabel.setText("Error: Please enter the adopter's name!");
                 return;
             }
 
             AdoptionRecord record = manager.processAdoption(selected, adopterName, env);
             if (record == null) {
+                statusLabel.setTextFill(Color.RED);
                 statusLabel.setText("Error: This pet is already adopted!");
             } else {
+                statusLabel.setTextFill(Color.GREEN);
                 statusLabel.setText("Success! " + record.toString());
                 adopterNameField.clear(); 
                 refreshList(); 
