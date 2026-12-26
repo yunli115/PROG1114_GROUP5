@@ -1,5 +1,3 @@
-
-
 public class AdoptionRecord {
 	private String recordId;
 	private String adopterName;
@@ -26,6 +24,7 @@ public class AdoptionRecord {
 	}
 	@Override
 		public String toString(){
-			return"Record"+recordId+": "+adopterName+" adopted"+adoptedAnimal.getName()+" ("+livingEnvironment+")");
+			return"Record"+recordId+": "+adopterName+" adopted"+adoptedAnimal.getName()+" ("+livingEnvironment+")";
 		}
 }
+
